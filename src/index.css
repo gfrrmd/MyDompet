@@ -1,0 +1,95 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme="light"] {
+  --bg: 243 245 247;
+  --card: 255 255 255;
+  --card2: 238 242 245;
+  --text: 14 27 43;
+  --muted: 91 107 123;
+  --line: 226 231 236;
+  --primary: 35 81 145;
+  --onprimary: 255 255 255;
+  --soft: 225 234 246;
+  --danger: 198 47 75;
+  --ok: 35 81 145;
+  --shadow: 15 30 45;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: 10 17 22;
+  --card: 17 27 34;
+  --card2: 25 38 47;
+  --text: 231 238 243;
+  --muted: 140 160 175;
+  --line: 33 48 58;
+  --primary: 110 160 230;
+  --onprimary: 8 20 40;
+  --soft: 20 36 64;
+  --danger: 244 114 138;
+  --ok: 110 160 230;
+  --shadow: 0 0 0;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+/* 16px mencegah iOS Safari memperbesar halaman saat input difokuskan */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+button,
+a,
+input,
+label {
+  touch-action: manipulation;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 2px solid rgb(var(--primary));
+  outline-offset: 2px;
+}
+input:focus-visible {
+  outline: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
